@@ -7,341 +7,153 @@
 <meta name="apple-mobile-web-app-title" content="Market Insight">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>Market Insight · Saturday 28 November 2026</title>
+<title>Market Insight · Monday 30 November 2026</title>
 <style>
-  :root {
-    --bg:#f5f7fb; --ink:#141a26; --sub:#6b7280; --card:#ffffff;
-    --border:#e8ebf1; --shadow:0 1px 2px rgba(20,26,38,.04), 0 4px 14px rgba(20,26,38,.06);
-    --blue-bg:#eff6ff; --blue-border:#2563eb; --blue-text:#1e40af;
-    --green:#16a34a; --red:#dc2626; --amber:#d97706;
-  }
-  * { box-sizing:border-box; }
-  body {
-    max-width:920px; margin:0 auto;
-    padding:calc(14px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    background:var(--bg); color:var(--ink);
-    font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  }
-  .switch { display:flex; gap:6px; margin:0 0 14px; }
-  .switch a { flex:1; text-align:center; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card); font-weight:600; font-size:13px; text-decoration:none; color:var(--sub); }
-  .switch .on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  header { padding:10px 4px 14px; }
-  .kicker { margin:0; color:var(--blue-text); font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.09em; }
-  h1 { margin:3px 0 5px; font-size:clamp(28px, 6vw, 38px); line-height:1.12; letter-spacing:-.035em; }
-  .date { margin:0; font-size:14px; font-weight:650; }
-  .reference { margin:3px 0 0; color:var(--sub); font-size:13px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); margin:0 0 12px; padding:14px; }
-  h2 { font-size:18px; line-height:1.25; margin:0 0 12px; }
-  h3 { font-size:14px; margin:0; }
-  .stance-grid,.tile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  .stance,.tile,.vol { border:1px solid var(--border); border-radius:12px; padding:10px; min-width:0; }
-  .stance p { font-size:13px; margin:5px 0 0; }
-  .tag { display:inline-block; border-radius:8px; padding:3px 7px; font-size:12px; line-height:1.35; font-weight:750; margin-top:4px; }
-  .green { color:#166534; background:#dcfce7; }
-  .amber { color:#92400e; background:#fef3c7; }
-  .red { color:#991b1b; background:#fee2e2; }
-  .market-group + .market-group { margin-top:16px; }
-  .market-group h3 { margin-bottom:7px; }
-  .tile-grid { list-style:none; margin:0; padding:0; }
-  .tile-name { font-weight:650; font-size:13px; }
-  .level { font-size:20px; font-weight:750; letter-spacing:-.025em; }
-  .level,.change { font-variant-numeric:tabular-nums; }
-  .change { display:flex; flex-wrap:wrap; gap:2px 8px; font-size:12px; }
-  .change time,.muted,.unavailable,.source,footer { color:var(--sub); }
-  .change span { font-weight:650; }
-  .up { color:#166534; }
-  .down { color:#b91c1c; }
-  .flat { color:var(--sub); }
-  .unavailable { font-size:15px; margin:3px 0; }
-  .source { font-size:12px; margin-top:6px; }
-  a { color:var(--blue-text); text-underline-offset:2px; }
-  .source a { color:inherit; }
-  .chart-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-items:start; }
-  figure { margin:0; min-width:0; }
-  .chart { display:block; width:100%; max-width:500px; height:auto; }
-  .chart text { fill:var(--sub); font:11px system-ui,sans-serif; }
-  .chart .gridline { stroke:var(--border); }
-  .line-2y { color:var(--blue-border); }
-  .line-10y { color:#7e22ce; }
-  .curve-line { stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .legend { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:13px; font-weight:650; }
-  .legend span::before { content:""; display:inline-block; width:12px; margin-right:5px; border-top:2px solid; vertical-align:middle; }
-  figcaption,.curve-values { margin-top:5px; font-size:12px; color:var(--sub); }
-  details.card { padding:0; }
-  summary { display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; list-style:none; padding:14px; font-size:18px; line-height:1.25; font-weight:750; }
-  summary::-webkit-details-marker { display:none; }
-  summary::after { content:""; width:8px; height:8px; flex:none; margin-right:3px; border-right:2px solid var(--sub); border-bottom:2px solid var(--sub); transform:rotate(45deg); }
-  details[open] summary::after { transform:rotate(225deg); }
-  .prose { padding:0 14px 14px; line-height:1.55; }
-  .prose p { margin:0; }
-  .prose h3 { font-size:16px; margin:0 0 6px; }
-  .product-tag { margin-top:10px; background:var(--blue-bg); border-left:3px solid var(--blue-border); color:var(--blue-text); font-size:13px; }
-  footer { padding:0 4px; font-size:12px; }
-  footer p { margin:3px 0; }
-  @media (min-width:620px) {
-    .card { padding:16px; }
-    .stance-grid,.tile-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .chart-grid { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
-    summary { padding:16px; }
-    .prose { padding:0 16px 16px; }
-  }
+:root{
+  --bg:#f5f7fb; --ink:#141a26; --sub:#6b7280; --card:#ffffff;
+  --border:#e8ebf1; --shadow:0 1px 2px rgba(20,26,38,.04), 0 4px 14px rgba(20,26,38,.06);
+  --blue-bg:#eff6ff; --blue-border:#2563eb; --blue-text:#1e40af;
+  --green:#16a34a; --red:#dc2626; --amber:#d97706;
+}
+*{box-sizing:border-box}
+body{margin:auto;max-width:880px;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.switch{display:flex;gap:6px;margin:0 0 14px}
+.switch a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13px;text-decoration:none;color:var(--sub)}
+.switch a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{padding:10px 4px 14px}
+header p,p{margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-text)}
+h1{font-size:clamp(29px,6vw,40px);letter-spacing:-.035em;line-height:1.1;margin:4px 0 7px}
+header time{font-size:15px;font-weight:600}
+.reference{font-size:13px;color:var(--sub);margin-top:3px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+h2{font-size:18px;line-height:1.25;margin:0 0 12px}
+h3{font-size:14px;margin:0 0 7px}
+.stances,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stance,.tile,.vol{border:1px solid var(--border);border-radius:12px;padding:10px}
+.stance p{font-size:14px;margin-top:5px}
+.tag{display:inline-block;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:700}
+.attractive{color:#166534;background:#dcfce7}
+.neutral{color:#92400e;background:#fef3c7}
+.cautious{color:#991b1b;background:#fee2e2}
+.group+.group{margin-top:16px}
+.group h3,.label{font-weight:650}
+.label{font-size:14px}
+.value{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.meta{display:flex;flex-wrap:wrap;column-gap:7px;font-size:12px;font-variant-numeric:tabular-nums}
+.meta time,.source,.muted,footer{color:var(--sub)}
+.source{font-size:12px;margin-top:6px}
+.up{color:#15803d}.down{color:var(--red)}
+.chart-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,29%);gap:12px;align-items:start}
+svg{width:100%;height:auto;display:block}
+.axis{stroke:var(--border)}
+.axis-label{fill:var(--sub);font:14px system-ui,sans-serif}
+.line{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.two{stroke:var(--blue-border)}.ten{stroke:#0f766e}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-bottom:4px}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:14px;height:2px;margin-right:5px;background:var(--blue-border)}
+.legend span+span:before{background:#0f766e}
+.curve-now{font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}
+details.card{padding:0}
+summary{padding:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer;list-style:none;font-size:18px;font-weight:700;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:0 0 7px;height:7px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+.prose{padding:0 14px 14px;line-height:1.55}
+.prose p+p{margin-top:6px}
+.position{display:inline-block;margin-top:10px;padding:6px 8px;border-left:3px solid var(--blue-border);background:var(--blue-bg);color:var(--blue-text);border-radius:5px;font-size:14px;font-weight:700}
+.prose a{color:var(--blue-text);text-underline-offset:2px}
+footer{font-size:12px;padding:0 4px}
+footer p+p{margin-top:3px}
+@media(min-width:620px){
+  .card{padding:16px}
+  .stances,.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  summary{padding:16px}
+  .prose{padding:0 16px 16px}
+}
 </style>
 </head>
 <body>
-<nav class="switch" aria-label="Modules">
+<nav class="switch" aria-label="Brief modules">
   <a href="index.html">Daily Brief</a>
   <a href="market-insight.html" class="on" aria-current="page">Market Insight</a>
 </nav>
 <header>
   <p class="kicker">Market Insight</p>
   <h1>Market Overview</h1>
-  <p class="date"><time datetime="2026-11-28">Saturday 28 November 2026</time></p>
+  <time datetime="2026-11-30">Monday 30 November 2026</time>
   <p class="reference">US &amp; Europe: Fri 27 Nov close · Asia: Fri 27 Nov close</p>
 </header>
 <main>
-  <section class="card" aria-labelledby="house-view">
-    <h2 id="house-view">Today’s house view</h2>
-    <div class="stance-grid">
-      <div class="stance"><h3>Equities</h3><span class="tag amber">Neutral</span><p>Friday’s rebound favours staged entry after a volatile week.</p></div>
-      <div class="stance"><h3>Rates/Credit</h3><span class="tag green">Attractive</span><p>Prefer front-end IG. Wednesday’s 24 bp curve offered limited pickup for extending duration.</p></div>
-      <div class="stance"><h3>FX</h3><span class="tag amber">Neutral</span><p>The dollar index rose while CNH firmed. Hedge against the client’s spending currency.</p></div>
-      <div class="stance"><h3>Alternatives</h3><span class="tag amber">Neutral</span><p>Gold rallied as crude fell. Keep strategic gold exposure and rebalance into strength.</p></div>
+<section class="card" aria-labelledby="house">
+  <h2 id="house">Today’s house view</h2>
+  <div class="stances">
+    <div class="stance"><h3>Equities</h3><span class="tag neutral">Neutral</span><p>China’s policy pledge lifted shares sharply. Add exposure in tranches.</p></div>
+    <div class="stance"><h3>Rates/Credit</h3><span class="tag attractive">Attractive</span><p>Friday’s Treasury sell-off improved entry yields. Prefer intermediate maturities and IG carry.</p></div>
+    <div class="stance"><h3>FX</h3><span class="tag neutral">Neutral</span><p>The dollar gained against the euro while CNH firmed. Hedge by currency.</p></div>
+    <div class="stance"><h3>Alternatives</h3><span class="tag neutral">Neutral</span><p>Gold rallied alongside equities. Hold strategic exposure and rebalance into strength.</p></div>
+  </div>
+</section>
+<section class="card" aria-labelledby="levels">
+  <h2 id="levels">Levels at last close</h2>
+  <div class="group"><h3>Equity</h3><div class="tiles"><div class="tile"><div class="label">S&amp;P 500</div><div class="value">7,297.49</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +1.60%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">Nasdaq 100</div><div class="value">26,726.39</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +2.61%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">Hang Seng</div><div class="value">22,694.77</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +2.11%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Quant Market Intel</div></div><div class="tile"><div class="label">HSCEI</div><div class="value">7,644.18</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +2.01%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">HKEX</div></div><div class="tile"><div class="label">CSI 300</div><div class="value">4,063.06</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +4.17%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">HKEX</div></div><div class="tile"><div class="label">Euro Stoxx 50</div><div class="value">6,089.20</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +1.24%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">Nikkei 225</div><div class="value">58,711.11</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +2.11%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">StockQ</div></div></div></div>
+<div class="group"><h3>Rates</h3><div class="tiles"><div class="tile"><div class="label">US 10Y yield</div><div class="value">4.94%</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +1.86%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">U.S. Treasury</div></div><div class="tile"><div class="label">US 2Y yield</div><div class="value">4.69%</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +1.74%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">U.S. Treasury</div></div><div class="tile"><div class="label">2s10s spread</div><div class="value">+25 bp</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +4.17%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">U.S. Treasury · calculated</div></div><div class="tile"><div class="label">HK 10Y yield</div><div class="value">3.844%</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +0.66%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Investing.com</div></div></div></div>
+<div class="group"><h3>Credit</h3><div class="tiles"><div class="tile"><div class="label">US IG spread</div><div class="value">99 bp</div><div class="meta"><span class="muted"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div><div class="source">FRED / ICE BofA</div></div><div class="tile"><div class="label">US HY spread</div><div class="value">377 bp</div><div class="meta"><span class="muted"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div><div class="source">FRED / ICE BofA</div></div><div class="tile"><div class="label">Asia credit spread</div><div class="value">120 bp</div><div class="meta"><span class="muted"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div><div class="source">FRED / ICE BofA</div></div></div></div>
+<div class="group"><h3>Volatility</h3><div class="tiles"><div class="tile"><div class="label">VIX</div><div class="value">23.81</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -11.16%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Cboe</div></div><div class="tile"><div class="label">MOVE index</div><div class="value">95.3</div><div class="meta"><span class="muted">n/a</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">@55 Markets / Yahoo Finance</div></div></div></div>
+<div class="group"><h3>FX</h3><div class="tiles"><div class="tile"><div class="label">DXY</div><div class="value">104.01</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +0.33%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Portfolio Terminal</div></div><div class="tile"><div class="label">USD/HKD</div><div class="value">7.8299</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -0.09%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Investing.com</div></div><div class="tile"><div class="label">USD/CNH</div><div class="value">6.6552</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -0.10%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Investing.com</div></div><div class="tile"><div class="label">EUR/USD</div><div class="value">1.0935</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -0.31%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">Investing.com</div></div></div></div>
+<div class="group"><h3>Commodities</h3><div class="tiles"><div class="tile"><div class="label">Brent</div><div class="value">$95.44/bbl</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -1.17%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">WTI</div><div class="value">$83.08/bbl</div><div class="meta"><span class="down"><span aria-hidden="true">↓</span> -0.72%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">Gold</div><div class="value">$3,639.60/oz</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +2.94%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">The Edge</div></div><div class="tile"><div class="label">Copper</div><div class="value">$5.5282/lb</div><div class="meta"><span class="up"><span aria-hidden="true">↑</span> +3.92%</span><time datetime="2026-11-27">Fri 27 Nov</time></div><div class="source">MetalCharts</div></div></div></div>
+</section>
+<section class="card" aria-labelledby="curve">
+  <h2 id="curve">Yield curve &amp; volatility</h2>
+  <div class="chart-grid">
+    <div>
+      <div class="legend"><span>US 2Y</span><span>US 10Y</span></div>
+      <svg viewBox="0 0 374 140" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">US Treasury yields over 30 calendar days</title>
+        <desc id="chart-desc">Daily 2-year and 10-year yields from 29 October to 27 November. The 10-year ended at 4.94% and the 2-year at 4.69%.</desc>
+        <path class="axis" d="M45 16H335 M45 106H335 M45 16V106"/>
+        <text class="axis-label" x="0" y="21">5.20%</text>
+        <text class="axis-label" x="0" y="110">4.40%</text>
+        <text class="axis-label" x="45" y="129">29 Oct</text>
+        <text class="axis-label" x="335" y="129" text-anchor="end">27 Nov</text>
+        <polyline class="line two" points="45.0,82.4 55.0,88.0 85.0,84.6 95.0,82.4 105.0,85.8 115.0,99.3 125.0,93.6 155.0,88.0 165.0,68.9 185.0,54.2 195.0,52.0 225.0,57.6 235.0,61.0 245.0,61.0 255.0,65.5 265.0,80.1 295.0,80.1 305.0,80.1 315.0,82.4 335.0,73.4"/>
+        <polyline class="line ten" points="45.0,40.7 55.0,45.2 85.0,48.6 95.0,44.1 105.0,49.7 115.0,56.5 125.0,54.2 155.0,52.0 165.0,40.7 185.0,27.3 195.0,21.6 225.0,25.0 235.0,27.3 245.0,30.6 255.0,34.0 265.0,47.5 295.0,47.5 305.0,48.6 315.0,55.4 335.0,45.2"/>
+      </svg>
+      <p class="curve-now">2Y 4.69% · 10Y 4.94% · 2s10s +25 bp</p>
+      <p class="source">FRED and U.S. Treasury</p>
     </div>
-  </section>
-
-  <section class="card" aria-labelledby="levels">
-    <h2 id="levels">Levels at last close</h2>
-    <div class="market-group">
-      <h3>Equity</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">S&amp;P 500</div>
-          <div class="level">7,297.49</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +1.60%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://apnews.com/article/04dab6079cf7f3dfe7285a3cc1f240a2">AP</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Nasdaq 100</div>
-          <div class="level">26,726.39</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +2.61%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://ng.investing.com/indices/nq-100-historical-data">Investing.com</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Hang Seng</div>
-          <div class="level">22,694.77</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +2.11%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.hkex.com.hk/?cache=1522199125000pc&amp;sc_lang=en">HKEX</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">HSCEI</div>
-          <div class="level">7,644.18</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +2.01%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.hkex.com.hk/?cache=1546065360000zunjia&amp;sc_lang=en">HKEX</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">CSI 300</div>
-          <div class="level">4,063.06</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +4.17%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.hkex.com.hk/?cache=1546065360000zunjia&amp;sc_lang=en">HKEX</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Euro Stoxx 50</div>
-          <div class="level">6,089.20</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +1.24%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.theclosereport.com/">TheCloseReport</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Nikkei 225</div>
-          <div class="level">58,711.11</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +2.11%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=11272026&amp;idx=nk225">Nikkei Indexes</a></div>
-        </li>
-      </ul>
+    <div class="vol">
+      <div class="label">VIX</div>
+      <div class="value">23.81</div>
+      <span class="tag cautious">Elevated</span>
+      <div class="source">Fri 27 Nov · Cboe</div>
     </div>
-    <div class="market-group">
-      <h3>Rates</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">US 10Y yield</div>
-          <div class="level">4.85%</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −1.22%</span><time datetime="2026-11-25">Wed 25 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/series/DGS10">FRED</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">US 2Y yield</div>
-          <div class="level">4.61%</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −0.43%</span><time datetime="2026-11-25">Wed 25 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/series/DGS2">FRED</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">2s10s spread</div>
-          <div class="level">+24 bp</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −14.29%</span><time datetime="2026-11-25">Wed 25 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/graph/?id=DGS10,DGS2">FRED · calculated</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">China 10Y yield</div>
-          <div class="level">1.5972%</div>
-          <div class="change"><span class="muted">n/a</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=en_US">ChinaBond</a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="market-group">
-      <h3>Credit</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">US IG spread</div>
-          <div class="level">99 bp</div>
-          <div class="change"><span class="flat"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/series/BAMLC0A0CM">FRED</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">US HY spread</div>
-          <div class="level">377 bp</div>
-          <div class="change"><span class="flat"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">FRED</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Asia credit spread</div>
-          <div class="level">120 bp</div>
-          <div class="change"><span class="flat"><span aria-hidden="true">→</span> 0.00%</span><time datetime="2026-11-26">Thu 26 Nov</time></div>
-          <div class="source"><a href="https://fred.stlouisfed.org/series/BAMLEMRACRPIASIAOAS">FRED</a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="market-group">
-      <h3>Volatility</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">VIX</div>
-          <div class="level">23.81</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −11.16%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">MOVE index</div>
-          <div class="unavailable">data unavailable</div>
-          <div class="change"><span class="muted">n/a</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-        </li>
-      </ul>
-    </div>
-    <div class="market-group">
-      <h3>FX</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">DXY</div>
-          <div class="level">104.04</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +0.36%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">USD/HKD</div>
-          <div class="level">7.8340</div>
-          <div class="change"><span class="muted">n/a</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.poundsterlinglive.com/history/USD-HKD-2026/">Pound Sterling Live</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">USD/CNH</div>
-          <div class="level">6.6548</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −0.10%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://ph.investing.com/currencies/usd-cnh-historical-data">Investing.com</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">EUR/USD</div>
-          <div class="level">1.0966</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −0.03%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://www.myfxbook.com/forex-market/currencies/eurusd-historical-data">Myfxbook</a></div>
-        </li>
-      </ul>
-    </div>
-    <div class="market-group">
-      <h3>Commodities</h3>
-      <ul class="tile-grid">
-        <li class="tile">
-          <div class="tile-name">Brent</div>
-          <div class="level">$90.84</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −3.98%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">WTI</div>
-          <div class="level">$83.08</div>
-          <div class="change"><span class="down"><span aria-hidden="true">↓</span> −0.72%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Gold</div>
-          <div class="level">$3,668.50</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +3.75%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-        <li class="tile">
-          <div class="tile-name">Copper</div>
-          <div class="level">$5.60</div>
-          <div class="change"><span class="up"><span aria-hidden="true">↑</span> +5.03%</span><time datetime="2026-11-27">Fri 27 Nov</time></div>
-          <div class="source"><a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="curve-vol">
-    <h2 id="curve-vol">Yield curve &amp; volatility</h2>
-    <div class="chart-grid">
-      <figure>
-        <h3>US Treasury yields · 30 days</h3>
-        <svg class="chart" viewBox="0 0 330 126" role="img" aria-labelledby="yield-title yield-desc">
-          <title id="yield-title">US 2-year and 10-year Treasury yields</title>
-          <desc id="yield-desc">FRED daily observations in the 30-day window ending 27 November. The latest observations are 4.61% for the two-year and 4.85% for the ten-year on 25 November.</desc>
-          <line class="gridline" x1="40" x2="318" y1="18" y2="18"/>
-          <line class="gridline" x1="40" x2="318" y1="100" y2="100"/>
-          <text x="35" y="21" text-anchor="end">5.15%</text>
-          <text x="35" y="103" text-anchor="end">4.46%</text>
-          <text x="40" y="119">28 Oct</text>
-          <text x="318" y="119" text-anchor="end">27 Nov</text>
-          <polyline class="curve-line line-2y" points="40.0,75.0 49.3,82.2 58.5,88.1 86.3,84.6 95.6,82.2 104.9,85.7 114.1,100.0 123.4,94.1 151.2,88.1 160.5,67.9 179.0,52.5 188.3,50.1 216.1,56.0 225.3,59.6 234.6,59.6 243.9,64.3 253.1,79.8 280.9,79.8 290.2,79.8 299.5,82.2"/>
-          <polyline class="curve-line line-10y" points="40.0,29.9 49.3,38.2 58.5,43.0 86.3,46.5 95.6,41.8 104.9,47.7 114.1,54.8 123.4,52.5 151.2,50.1 160.5,38.2 179.0,23.9 188.3,18.0 216.1,21.6 225.3,23.9 234.6,27.5 243.9,31.1 253.1,45.3 280.9,45.3 290.2,46.5 299.5,53.7"/>
-        </svg>
-        <div class="legend"><span class="line-2y">US 2Y</span><span class="line-10y">US 10Y</span></div>
-        <div class="curve-values">US 2Y 4.61% · US 10Y 4.85% · 2s10s +24 bp</div>
-        <figcaption>Latest observation Wed 25 Nov · <a href="https://fred.stlouisfed.org/graph/?id=DGS2,DGS10">FRED</a></figcaption>
-      </figure>
-      <div class="vol">
-        <h3>VIX</h3>
-        <div class="level">23.81</div>
-        <span class="tag amber">Elevated</span>
-        <div class="source"><time datetime="2026-11-27">Fri 27 Nov</time> · <a href="https://spxset.com/folio/us-market-close-report-2026-11-27">Folio</a></div>
-      </div>
-    </div>
-  </section>
-
-  <details class="card" open>
-    <summary>Structured product read-through</summary>
-    <div class="prose">
-      <p>Markets are closed for the weekend. VIX eased on Friday and stayed above 20, so use the remaining premium to seek deeper barriers on broad-index autocallables, then reprice at Monday’s open. The latest published Treasury curve offered just 24 bp of pickup from 2Y to 10Y, so keep tenors short and match the settlement currency to the client’s liabilities.</p>
-      <span class="tag product-tag">Mixed — selective issuance</span>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>Regional outlook — Asia / Hong Kong</summary>
-    <div class="prose">
-      <p>Markets are closed for the weekend. Friday’s 2.11% Hang Seng gain and 2.01% HSCEI rise give clients room to trim concentrated positions. Check whether southbound buying broadens beyond names such as Alibaba when Stock Connect reopens. USD/HKD finished inside the HKMA’s peg band. Use Monday’s one-month HIBOR fixing to price HKD leverage. Keep mainland developer exposure light until Beijing’s property support shows up in sales and refinancing. For new China exposure, favour diversified index risk and stagger entries. <a href="https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/">HKMA</a> · <a href="https://www.kgi.com.hk/en/market-news-and-analysis/market-news/market-news-feed?id=6098370&amp;iid=bed02497bc854ce5924a8777305e86a8&amp;type=scnews">ET Net via KGI</a></p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>Top client question of the day</summary>
-    <div class="prose">
-      <h3>Should we roll the autocall after Friday’s rebound?</h3>
-      <p>Take the coupon and keep the proceeds liquid over the weekend while markets are closed. Friday’s US rally capped a volatile holiday-shortened week. At Monday’s open, roll a portion only if a broad-index structure offers a deeper barrier at a coupon the client can accept. Avoid adding to the same tech exposure through another worst-of basket, and retain enough cash to meet the next scheduled withdrawal. <a href="https://apnews.com/article/04dab6079cf7f3dfe7285a3cc1f240a2">AP</a></p>
-    </div>
-  </details>
+  </div>
+</section>
+<details class="card" open>
+  <summary>Structured product read-through</summary>
+  <div class="prose">
+    <p>Markets were closed over the weekend, so Friday’s close sets the starting point for this week’s issuance. The 8 bp rise in the US 2Y improves the funding economics of USD capital-protected notes, while the fall in VIX reduces the equity-vol premium on autocallables even with VIX still elevated. With CNH firmer against USD, quote CNH-linked payoffs with FX hedging costs shown separately.</p>
+    <div class="position">Mixed — selective issuance</div>
+  </div>
+</details>
+<details class="card">
+  <summary>Regional outlook — Asia / Hong Kong</summary>
+  <div class="prose">
+    <p>Hong Kong and mainland markets were closed over the weekend. On Friday, the Hang Seng rose 2.11% and the HSCEI gained 2.01% after Beijing <a href="https://bloomberg.com/news/articles/2026-11-27/china-s-cabinet-stresses-market-support-in-midday-release">pledged a bigger role for state-backed investors</a>. HKD strengthened within the <a href="https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/">peg band</a> and one-month HIBOR rose to 3.13%. This week, watch whether southbound Stock Connect buying persists beyond the first policy reaction. Add China equity exposure in tranches and keep Hong Kong property exposure selective given higher HKD funding costs.</p>
+  </div>
+</details>
+<details class="card">
+  <summary>Top client question of the day</summary>
+  <div class="prose">
+    <p><strong>Should we add USD duration after Friday’s sell-off?</strong></p>
+    <p>Yes. With markets closed over the weekend, start the week by adding three- to five-year USD exposure in tranches. Friday’s 9 bp rise in the 10Y improved entry yields, but a 25 bp 2s10s offers modest curve pickup for taking materially more duration. Use Treasuries or short-to-intermediate IG for the first tranche. Keep liquidity available to add if yields back up further this week.</p>
+  </div>
+</details>
 </main>
 <footer>
-  <p>Last updated: Saturday 28 November 2026, 09:05 Hong Kong time.</p>
-  <p>Data gaps today: MOVE index.</p>
+  <p>Last updated: Monday 30 November 2026, 08:32 Hong Kong time.</p>
+  <p>Data gaps today: MOVE index daily change.</p>
 </footer>
 </body>
 </html>
