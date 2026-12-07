@@ -7,282 +7,191 @@
 <meta name="apple-mobile-web-app-title" content="Market Insight">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>Market Insight · Sunday 06 December 2026</title>
+<title>Market Insight · Monday 07 December 2026</title>
 <style>
 :root {
   --bg:#f5f7fb; --ink:#141a26; --sub:#6b7280; --card:#ffffff;
   --border:#e8ebf1; --shadow:0 1px 2px rgba(20,26,38,.04), 0 4px 14px rgba(20,26,38,.06);
   --blue-bg:#eff6ff; --blue-border:#2563eb; --blue-text:#1e40af;
   --green:#16a34a; --red:#dc2626; --amber:#d97706;
+  --pad:14px;
 }
-* { box-sizing:border-box; }
+* { box-sizing:border-box }
 body {
-  max-width:880px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  color:var(--ink); background:var(--bg); font:14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  max-width:880px; margin:0 auto; background:var(--bg); color:var(--ink);
+  padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+    calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 }
-.switch { display:flex; gap:6px; margin:0 0 14px; }
-.switch a { flex:1; text-align:center; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card); font-weight:600; font-size:13px; text-decoration:none; color:var(--sub); }
-.switch .on { background:var(--ink); color:#fff; border-color:var(--ink); }
-header { padding:10px 4px 14px; }
-h1,h2,h3,h4,p,figure { margin:0; }
-.kicker { color:var(--blue-text); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-h1 { font-size:clamp(28px, 7vw, 38px); letter-spacing:-.035em; line-height:1.12; margin:4px 0 7px; }
-.deck { font-weight:600; }
-.reference,.muted,.source,footer,figcaption { color:var(--sub); }
-.reference { font-size:12px; margin-top:3px; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); margin:0 0 12px; padding:14px; }
-h2,summary { font-size:16px; font-weight:700; }
-h2 { margin-bottom:12px; }
-h3 { font-size:13px; }
-h4 { font-size:12px; font-weight:600; }
-.stances,.tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.stance,.tile,.vix { padding:10px; border:1px solid var(--border); border-radius:12px; background:var(--bg); min-width:0; }
-.pill { display:inline-block; margin:5px 0; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
-.attractive { color:#166534; background:#dcfce7; border:1px solid var(--green); }
-.neutral { color:#92400e; background:#fffbeb; border:1px solid var(--amber); }
-.cautious { color:#991b1b; background:#fef2f2; border:1px solid var(--red); }
-.stance p { font-size:12px; }
-.group + .group { margin-top:16px; }
-.group h3 { color:var(--sub); margin-bottom:7px; }
-.level { display:block; font-size:19px; letter-spacing:-.025em; line-height:1.22; margin:3px 0; }
-.level,.quote-meta,.curve-levels { font-variant-numeric:tabular-nums; }
-.quote-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 7px; color:var(--sub); font-size:11px; }
-.up { color:#166534; font-weight:700; }
-.down { color:#b91c1c; font-weight:700; }
-.source { margin-top:6px; font-size:11px; }
-.chart-grid { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
-svg { display:block; width:100%; max-width:520px; height:auto; }
-figcaption { font-size:11px; }
-.legend { display:flex; gap:14px; color:var(--ink); margin:4px 0; }
-.legend span::before { display:inline-block; width:12px; height:3px; margin:0 5px 3px 0; background:var(--blue-border); content:""; }
-.legend span:first-child::before { background:var(--ink); }
-.curve-levels { margin-top:7px; font-size:12px; }
-.vix { align-self:start; }
-.vix .level { font-size:25px; }
-details.card { padding:0; }
-summary { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px; cursor:pointer; list-style:none; }
-summary::-webkit-details-marker { display:none; }
-summary::after { content:""; width:7px; height:7px; margin-right:3px; border:solid var(--sub); border-width:0 2px 2px 0; transform:rotate(45deg); flex:none; }
-details[open] summary::after { transform:rotate(225deg); }
-.prose { padding:0 14px 14px; line-height:1.55; }
-.prose h3 { font-size:15px; margin-bottom:6px; }
-.prose a { color:var(--blue-text); text-underline-offset:2px; }
-.issuance { display:inline-block; margin-top:9px; padding:5px 8px; border-left:3px solid var(--blue-border); border-radius:5px; background:var(--blue-bg); color:var(--blue-text); font-weight:700; }
-footer { padding:0 4px; font-size:12px; }
-footer p + p { margin-top:4px; }
+.switch { display:flex; gap:6px; margin:0 0 14px }
+.switch a { flex:1; text-align:center; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card); font-weight:600; font-size:13px; text-decoration:none; color:var(--sub) }
+.switch .on { background:var(--ink); color:#fff; border-color:var(--ink) }
+header { padding:10px 4px 14px }
+h1,h2,h3,h4,p,figure { margin:0 }
+h1 { font-size:clamp(30px,7vw,42px); letter-spacing:-.045em; line-height:1.12; margin:3px 0 6px }
+h2 { font-size:18px; letter-spacing:-.015em; margin-bottom:12px }
+h3 { font-size:13px }
+.kicker { font-size:12px; font-weight:700; color:var(--blue-text) }
+.date { font-weight:600 }
+.reference { margin-top:3px; font-size:12px; color:var(--sub) }
+.card { padding:var(--pad); margin-bottom:12px; background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow) }
+.stances,.tiles { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.stance,.tile { padding:10px; border:1px solid var(--border); border-radius:11px; background:var(--bg) }
+.stance p { margin-top:5px; font-size:12px }
+.badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; border:1px solid currentColor }
+.stance .badge { margin-top:5px }
+.green { color:#166534; background:#f0fdf4; border-color:var(--green) }
+.amber { color:#92400e; background:#fffbeb; border-color:var(--amber) }
+.red { color:#991b1b; background:#fef2f2; border-color:var(--red) }
+.group + .group { margin-top:16px }
+.group h3 { margin-bottom:7px; color:var(--sub) }
+.tile h4 { font-size:13px; font-weight:650 }
+.tile time,.source,.change { font-size:11px; color:var(--sub) }
+.tile time { display:block; margin-top:2px }
+.value { font-size:19px; font-weight:700; letter-spacing:-.025em; margin-top:4px }
+.value,.change,.vix,.curve-levels { font-variant-numeric:tabular-nums }
+.change { font-weight:650 }
+.up { color:#166534 }
+.down { color:#991b1b }
+.source { display:block; margin-top:6px; text-decoration:underline; text-decoration-color:#b2bac8; text-underline-offset:2px }
+.chart-grid { display:grid; gap:12px }
+.chart-grid figure,.regime { border:1px solid var(--border); border-radius:11px; padding:10px }
+svg { display:block; width:100%; height:auto; margin-top:4px }
+svg text { fill:var(--sub); font-size:11px }
+.chart-line { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.line-two { stroke:var(--blue-border) }
+.line-ten { stroke:var(--ink) }
+.legend,.curve-levels { display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12px }
+.legend span::before { content:""; display:inline-block; width:11px; height:2px; vertical-align:middle; margin-right:5px; background:var(--ink) }
+.legend span:first-child::before { background:var(--blue-border) }
+.curve-levels { color:var(--sub); margin-top:7px }
+.vix { font-size:27px; font-weight:750; line-height:1.15; margin:4px 0 6px }
+details.card { padding:0 }
+summary { padding:var(--pad); cursor:pointer; font-size:18px; font-weight:700; letter-spacing:-.015em }
+.detail { padding:0 var(--pad) var(--pad); line-height:1.55 }
+.detail h3 { font-size:16px; margin-bottom:7px }
+.detail .badge { margin-top:10px; background:var(--blue-bg); border-color:var(--blue-border); color:var(--blue-text); font-size:12px }
+.references { margin-top:7px; font-size:12px }
+.references a { color:var(--blue-text) }
+footer { padding:2px 4px 0; font-size:12px; color:var(--sub) }
+footer p + p { margin-top:4px }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--blue-border); outline-offset:2px }
 @media (min-width:620px) {
-  .card,summary { padding:16px; }
-  .prose { padding:0 16px 16px; }
-  .stances,.tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .chart-grid { grid-template-columns:minmax(0, 3fr) minmax(120px,1fr); }
+  :root { --pad:16px }
+  .stances,.tiles { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .chart-grid { grid-template-columns:minmax(0,3fr) minmax(0,1fr) }
 }
 </style>
 </head>
 <body>
-<nav class="switch" aria-label="Modules">
+<nav class="switch" aria-label="Brief modules">
   <a href="index.html">Daily Brief</a>
   <a href="market-insight.html" class="on" aria-current="page">Market Insight</a>
 </nav>
 <header>
   <p class="kicker">Market Insight</p>
   <h1>Market Overview</h1>
-  <p class="deck"><time datetime="2026-12-06">Sunday 06 December 2026</time></p>
-  <p class="reference">US &amp; Europe: Fri 04 Dec close · Asia: Fri 04 Dec close</p>
+  <p class="date">Monday 07 December 2026</p>
+  <p class="reference">US &amp; Europe: Fri 4 Dec close · Asia: Fri 4 Dec close</p>
 </header>
 <main>
-  <section class="card">
-    <h2>Today's house view</h2>
-    <div class="stances">
-      <article class="stance"><h3>Equities</h3><span class="pill cautious">Cautious</span><p>Friday’s tech-led sell-off argues for trimming concentrated growth exposure into rebounds.</p></article>
-      <article class="stance"><h3>Rates/Credit</h3><span class="pill attractive">Attractive</span><p>With the 2Y at 4.86%, favour front-end carry and keep credit quality high.</p></article>
-      <article class="stance"><h3>FX</h3><span class="pill neutral">Neutral</span><p>DXY slipped Friday. Keep USD hedges at policy weights into the Fed.</p></article>
-      <article class="stance"><h3>Alternatives</h3><span class="pill neutral">Neutral</span><p>Gold firmed as equities fell. Retain core exposure and stagger additions.</p></article>
-    </div>
-  </section>
-  <section class="card">
-    <h2>Levels at last close</h2>
-<section class="group"><h3>Equity</h3><div class="tiles">
-<article class="tile">
-  <h4>S&amp;P 500</h4><strong class="level">7,297.07</strong>
-  <div class="quote-meta"><span class="down">↓ −1.47%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Closing Numbers</div>
-</article>
-<article class="tile">
-  <h4>Nasdaq 100</h4><strong class="level">26,895.39</strong>
-  <div class="quote-meta"><span class="down">↓ −2.59%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Verified Economy</div>
-</article>
-<article class="tile">
-  <h4>Hang Seng</h4><strong class="level">22,272.52</strong>
-  <div class="quote-meta"><span class="down">↓ −1.17%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Xinhua</div>
-</article>
-<article class="tile">
-  <h4>HSCEI</h4><strong class="level">7,459.12</strong>
-  <div class="quote-meta"><span class="down">↓ −0.97%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Xinhua</div>
-</article>
-<article class="tile">
-  <h4>CSI 300</h4><strong class="level">4,005.79</strong>
-  <div class="quote-meta"><span class="down">↓ −1.33%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">HKEX</div>
-</article>
-<article class="tile">
-  <h4>Euro Stoxx 50</h4><strong class="level">6,201.54</strong>
-  <div class="quote-meta"><span class="down">↓ −0.31%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Norviq</div>
-</article>
-<article class="tile">
-  <h4>Nikkei 225</h4><strong class="level">59,944.73</strong>
-  <div class="quote-meta"><span class="down">↓ −2.70%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Yahoo Finance</div>
-</article>
-</div></section>
-<section class="group"><h3>Rates</h3><div class="tiles">
-<article class="tile">
-  <h4>US 10Y yield</h4><strong class="level">5.08%</strong>
-  <div class="quote-meta"><span class="up">↑ +0.20%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED</div>
-</article>
-<article class="tile">
-  <h4>US 2Y yield</h4><strong class="level">4.86%</strong>
-  <div class="quote-meta"><span class="muted">→ 0.00%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED</div>
-</article>
-<article class="tile">
-  <h4>2s10s spread</h4><strong class="level">22 bp</strong>
-  <div class="quote-meta"><span class="up">↑ +4.76%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED (calculated)</div>
-</article>
-<article class="tile">
-  <h4>HK 10Y yield</h4><strong class="level">4.049%</strong>
-  <div class="quote-meta"><span class="up">↑ +0.10%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Investing.com</div>
-</article>
-</div></section>
-<section class="group"><h3>Credit</h3><div class="tiles">
-<article class="tile">
-  <h4>US IG spread</h4><strong class="level">93 bp</strong>
-  <div class="quote-meta"><span class="down">↓ −1.06%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED</div>
-</article>
-<article class="tile">
-  <h4>US HY spread</h4><strong class="level">348 bp</strong>
-  <div class="quote-meta"><span class="muted">→ 0.00%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED</div>
-</article>
-<article class="tile">
-  <h4>Asia credit spread</h4><strong class="level">108 bp</strong>
-  <div class="quote-meta"><span class="up">↑ +0.93%</span><time datetime="2026-12-03">Thu 03 Dec</time></div>
-  <div class="source">FRED</div>
-</article>
-</div></section>
-<section class="group"><h3>Volatility</h3><div class="tiles">
-<article class="tile">
-  <h4>VIX</h4><strong class="level">21.67</strong>
-  <div class="quote-meta"><span class="up">↑ +17.39%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Yahoo Finance</div>
-</article>
-<article class="tile">
-  <h4>MOVE index</h4><strong class="level">90.4</strong>
-  <div class="quote-meta"><span class="muted">n/a</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">HODLHUD</div>
-</article>
-</div></section>
-<section class="group"><h3>FX</h3><div class="tiles">
-<article class="tile">
-  <h4>DXY</h4><strong class="level">104.90</strong>
-  <div class="quote-meta"><span class="down">↓ −0.13%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Investing.com</div>
-</article>
-<article class="tile">
-  <h4>USD/HKD</h4><strong class="level">7.8341</strong>
-  <div class="quote-meta"><span class="muted">n/a</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Yahoo Finance</div>
-</article>
-<article class="tile">
-  <h4>USD/CNH</h4><strong class="level">6.6661</strong>
-  <div class="quote-meta"><span class="up">↑ +0.10%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">StockYears</div>
-</article>
-<article class="tile">
-  <h4>EUR/USD</h4><strong class="level">1.0813</strong>
-  <div class="quote-meta"><span class="down">↓ −0.29%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Market Seasonality</div>
-</article>
-</div></section>
-<section class="group"><h3>Commodities</h3><div class="tiles">
-<article class="tile">
-  <h4>Brent</h4><strong class="level">$91.63</strong>
-  <div class="quote-meta"><span class="down">↓ −1.40%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Associated Press</div>
-</article>
-<article class="tile">
-  <h4>WTI</h4><strong class="level">$83.15</strong>
-  <div class="quote-meta"><span class="down">↓ −1.43%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Corticorp Finance</div>
-</article>
-<article class="tile">
-  <h4>Gold</h4><strong class="level">$3,783.30</strong>
-  <div class="quote-meta"><span class="up">↑ +0.33%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Corticorp Finance</div>
-</article>
-<article class="tile">
-  <h4>Copper</h4><strong class="level">$5.5780</strong>
-  <div class="quote-meta"><span class="down">↓ −0.71%</span><time datetime="2026-12-04">Fri 04 Dec</time></div>
-  <div class="source">Market Seasonality</div>
-</article>
-</div></section>
-  </section>
-  <section class="card">
-    <h2>Yield curve &amp; volatility</h2>
-    <div class="chart-grid">
-      <figure>
-        <h3>US Treasury yields · 30 days</h3>
-        <svg viewBox="0 0 354 138" role="img" aria-labelledby="chart-title chart-desc">
-          <title id="chart-title">US 2-year and 10-year Treasury yields</title>
-          <desc id="chart-desc">FRED daily observations from 5 November to 3 December, in a 30-day window ending 4 December. Yields ranged from 4.46% to 5.15%.</desc>
-          <path d="M49 18H346 M49 64.5H346 M49 111H346" fill="none" stroke="#dce2eb"/>
-          <g fill="#6b7280" font-size="11">
-            <text x="0" y="22">5.15%</text><text x="0" y="115">4.46%</text>
-            <text x="49" y="131">05 Nov</text><text x="346" y="131" text-anchor="end">04 Dec</text>
-          </g>
-          <polyline points="49.0,111.0 59.2,104.3 90.0,97.5 100.2,74.6 120.7,57.1 130.9,54.4 161.7,61.1 171.9,65.2 182.1,65.2 192.4,70.6 202.6,88.1 233.3,88.1 243.6,88.1 253.8,90.8 274.3,80.0 305.0,73.3 315.3,59.8 325.5,57.1 335.8,57.1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
-          <polyline points="49.0,59.8 59.2,57.1 90.0,54.4 100.2,40.9 120.7,24.7 130.9,18.0 161.7,22.0 171.9,24.7 182.1,28.8 192.4,32.8 202.6,49.0 233.3,49.0 243.6,50.3 253.8,58.4 274.3,46.3 305.0,47.7 315.3,30.1 325.5,28.8 335.8,27.4" fill="none" stroke="var(--blue-border)" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
-        <figcaption><div class="legend"><span>US 2Y</span><span>US 10Y</span></div>FRED · latest observation Thu 03 Dec</figcaption>
-        <p class="curve-levels">2Y <strong>4.86%</strong> · 10Y <strong>5.08%</strong> · 2s10s <strong>22 bp</strong></p>
-      </figure>
-      <div class="vix">
-        <h3>VIX</h3><strong class="level">21.67</strong><span class="pill cautious">Elevated</span>
-        <div class="source">Fri 04 Dec · Yahoo Finance</div>
-      </div>
-    </div>
-  </section>
-  <details class="card" open>
-    <summary>Structured product read-through</summary>
-    <div class="prose">
-      <p>Markets are closed for the weekend. Friday’s jump in VIX warrants indicative quotes on broad-index autocallables with deeper barriers, since higher implied vol can help pay for more downside room. With the latest 2s10s at 22 bp, keep maturity short and match the note currency to liabilities ahead of the <a href="https://www.federalreserve.gov/newsevents/calendar.htm?s=interest+rate+decision">Fed decision</a>.</p>
-      <p class="issuance">Mixed — selective issuance</p>
-    </div>
-  </details>
-  <details class="card">
-    <summary>Regional outlook — Asia / Hong Kong</summary>
-    <div class="prose">
-      <p>Hong Kong and mainland markets are closed for the weekend. Friday’s 1.17% HSI and 0.97% HSCEI declines argue for staging China equity adds. Watch whether southbound net buying holds after Monday’s index rebalance, and use one-month HIBOR to price HKD funding within the peg. For clients already long local property, wait for firmer sales and evidence that mainland housing support reaches developer cash flows before adding sector exposure. <a href="https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120T174500.pdf">Hang Seng Indexes</a> · <a href="https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/how-does-the-lers-work">HKMA</a></p>
-    </div>
-  </details>
-  <details class="card">
-    <summary>Top client question of the day</summary>
-    <div class="prose">
-      <h3>Should we roll the autocall or take the coupon?</h3>
-      <p>Take the coupon and park redemption proceeds in short-dated USD paper if the note calls. Markets are closed for the weekend, and Friday’s tech-led sell-off left concentrated baskets vulnerable to another leg down. Requote a smaller broad-index ticket after the Fed decision. Use the higher implied volatility to negotiate a deeper barrier. Roll only where the client can absorb a drawdown and leave the principal invested through maturity. <a href="https://www.youtube.com/watch?v=kGyWVEnO3ug">CNBC</a></p>
-    </div>
-  </details>
+<section class="card" aria-labelledby="house">
+  <h2 id="house">Today’s house view</h2>
+  <div class="stances">
+    <article class="stance"><h3>Equities</h3><span class="badge red">Cautious</span><p>Friday’s AI-led selloff argues for cutting concentrated tech exposure.</p></article>
+    <article class="stance"><h3>Rates/Credit</h3><span class="badge green">Attractive</span><p>Friday’s Treasury rally favours adding intermediate duration in stages.</p></article>
+    <article class="stance"><h3>FX</h3><span class="badge amber">Neutral</span><p>Friday’s softer dollar favours maintaining USD hedges through the Fed decision.</p></article>
+    <article class="stance"><h3>Alternatives</h3><span class="badge amber">Neutral</span><p>Gold held up as tech sold off. Maintain existing diversifier exposure.</p></article>
+  </div>
+  <p class="references"><a href="https://bloomberg.com/news/articles/2026-12-04/futures-slip-on-openai-revenue-worries-looming-us-jobs-report">Bloomberg market close</a></p>
+</section>
+<section class="card" aria-labelledby="levels">
+  <h2 id="levels">Levels at last close</h2>
+<div class="group"><h3>Equity</h3><div class="tiles">
+<article class="tile"><h4>S&amp;P 500</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">7,297.07</p><p class="change down">↓ −1.47%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+<article class="tile"><h4>Nasdaq 100</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">26,895.39</p><p class="change down">↓ −2.59%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+<article class="tile"><h4>Hang Seng</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">22,272.52</p><p class="change down">↓ −1.17%</p><a class="source" href="https://finance.yahoo.com/quote/%5EHSI/history/">Yahoo Finance</a></article>
+<article class="tile"><h4>HSCEI</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">7,459.12</p><p class="change down">↓ −0.97%</p><a class="source" href="https://longbridge.com/en/news/307722615">Zhitong via Longbridge</a></article>
+<article class="tile"><h4>CSI 300</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">4,005.79</p><p class="change down">↓ −1.33%</p><a class="source" href="https://ca.marketscreener.com/quote/index/CSI-300-180586427/quotes/">MarketScreener</a></article>
+<article class="tile"><h4>Euro Stoxx 50</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">6,201.54</p><p class="change down">↓ −0.31%</p><a class="source" href="https://www.gs-warrants.co.uk/underlying/140-EU0009658145-euro-stoxx-50-index-price-index">Goldman Sachs</a></article>
+<article class="tile"><h4>Nikkei 225</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">59,944.73</p><p class="change down">↓ −2.70%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+</div></div>
+<div class="group"><h3>Rates</h3><div class="tiles">
+<article class="tile"><h4>US 10Y yield</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">5.08%</p><p class="change up">↑ +0.20%</p><a class="source" href="https://fred.stlouisfed.org/series/DGS10">FRED</a></article>
+<article class="tile"><h4>US 2Y yield</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">4.86%</p><p class="change flat">→ 0.00%</p><a class="source" href="https://fred.stlouisfed.org/series/DGS2">FRED</a></article>
+<article class="tile"><h4>2s10s spread</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">+22 bp</p><p class="change up">↑ +4.76%</p><a class="source" href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,DGS10">FRED · calculated</a></article>
+<article class="tile"><h4>HK 10Y yield</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">4.05%</p><p class="change flat">→ 0.00%</p><a class="source" href="https://tradingeconomics.com/hong-kong/government-bond-yield">Trading Economics</a></article>
+</div></div>
+<div class="group"><h3>Credit</h3><div class="tiles">
+<article class="tile"><h4>US IG spread</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">93 bp</p><p class="change down">↓ −1.06%</p><a class="source" href="https://fred.stlouisfed.org/series/BAMLC0A0CM">FRED</a></article>
+<article class="tile"><h4>US HY spread</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">348 bp</p><p class="change flat">→ 0.00%</p><a class="source" href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2">FRED</a></article>
+<article class="tile"><h4>Asia credit spread</h4><time datetime="2026-12-03">Thu 3 Dec</time><p class="value">108 bp</p><p class="change up">↑ +0.93%</p><a class="source" href="https://fred.stlouisfed.org/series/BAMLEMRACRPIASIAOAS">FRED</a></article>
+</div></div>
+<div class="group"><h3>Volatility</h3><div class="tiles">
+<article class="tile"><h4>VIX</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">21.67</p><p class="change up">↑ +17.39%</p><a class="source" href="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv">Cboe</a></article>
+<article class="tile"><h4>MOVE index</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">90.43</p><p class="change down">↓ −2.47%</p><a class="source" href="https://yolft.com/finance/indices/MOVE">YOLFT</a></article>
+</div></div>
+<div class="group"><h3>FX</h3><div class="tiles">
+<article class="tile"><h4>DXY</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">104.90</p><p class="change down">↓ −0.13%</p><a class="source" href="https://portfolio-terminal.com/markets/us-dollar-index">Portfolio Terminal</a></article>
+<article class="tile"><h4>USD/HKD</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">7.8347</p><p class="change up">↑ +0.01%</p><a class="source" href="https://www.investing.com/currencies/usd-hkd-historical-data">Investing.com</a></article>
+<article class="tile"><h4>USD/CNH</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">6.66658</p><p class="change up">↑ +0.10%</p><a class="source" href="https://stocknear.com/forex/usd-cnh/history">Stocknear</a></article>
+<article class="tile"><h4>EUR/USD</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">1.08295</p><p class="change up">↑ +0.10%</p><a class="source" href="https://stocknear.com/forex/eur-usd/history">Stocknear</a></article>
+</div></div>
+<div class="group"><h3>Commodities</h3><div class="tiles">
+<article class="tile"><h4>Brent · $/bbl</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">91.63</p><p class="change down">↓ −1.41%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+<article class="tile"><h4>WTI · $/bbl</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">83.15</p><p class="change down">↓ −1.43%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+<article class="tile"><h4>Gold · $/oz</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">3,783.30</p><p class="change up">↑ +0.33%</p><a class="source" href="https://edgeconsultancykw.com/us-market-wrap-4-december-2026/">The Edge</a></article>
+<article class="tile"><h4>Copper · $/lb</h4><time datetime="2026-12-04">Fri 4 Dec</time><p class="value">5.6555</p><p class="change down">↓ −0.70%</p><a class="source" href="https://whittakertec.com/futures/copper/">WQAT</a></article>
+</div></div>
+</section>
+<section class="card" aria-labelledby="curve">
+  <h2 id="curve">Yield curve &amp; volatility</h2>
+  <div class="chart-grid">
+    <figure>
+      <figcaption><h3>US Treasury yields · 30 days</h3></figcaption>
+      <svg viewBox="0 0 360 140" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">US 2-year and 10-year Treasury yields</title>
+        <desc id="chart-desc">FRED observations from 4 November to 3 December. Final yields are 4.86% for the 2-year and 5.08% for the 10-year.</desc>
+        <path d="M58 14H348 M58 64H348 M58 114H348" stroke="#e8ebf1" fill="none"/>
+        <text x="4" y="18">5.15%</text><text x="4" y="118">4.46%</text>
+        <text x="58" y="134">4 Nov</text><text x="348" y="134" text-anchor="end">3 Dec</text>
+        <polyline class="chart-line line-two" points="58.0,96.6 68.0,114.0 78.0,106.8 108.0,99.5 118.0,74.9 138.0,56.0 148.0,53.1 178.0,60.4 188.0,64.7 198.0,64.7 208.0,70.5 218.0,89.4 248.0,89.4 258.0,89.4 268.0,92.3 288.0,80.7 318.0,73.4 328.0,58.9 338.0,56.0 348.0,56.0"/>
+        <polyline class="chart-line line-ten" points="58.0,50.2 68.0,58.9 78.0,56.0 108.0,53.1 118.0,38.6 138.0,21.2 148.0,14.0 178.0,18.3 188.0,21.2 198.0,25.6 208.0,29.9 218.0,47.3 248.0,47.3 258.0,48.8 268.0,57.5 288.0,44.4 318.0,45.9 328.0,27.0 338.0,25.6 348.0,24.1"/>
+      </svg>
+      <div class="legend"><span>US 2Y</span><span>US 10Y</span></div>
+      <p class="curve-levels"><span>2Y 4.86%</span><span>10Y 5.08%</span><span>2s10s +22 bp</span></p>
+      <a class="source" href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,DGS10">FRED · through Thu 3 Dec</a>
+    </figure>
+    <div class="regime"><h3>VIX · Fri 4 Dec</h3><p class="vix">21.67</p><span class="badge red">Elevated</span></div>
+  </div>
+</section>
+<details class="card" open>
+  <summary>Structured product read-through</summary>
+  <div class="detail">
+    <p>Markets were closed over the weekend. Friday’s jump in equity volatility can fund deeper autocall barriers at a given coupon, while lower Treasury yields leave less option budget for capital-protected participation. Keep HKD liabilities funded in HKD and reprice USD notes after this week’s Fed decision with the FX hedge included.</p>
+    <p class="badge">Mixed — selective issuance</p>
+    <p class="references"><a href="https://bloomberg.com/news/videos/2026-12-04/the-close-12-4-2026-video">Bloomberg The Close</a> · <a href="https://www.federalreserve.gov/newsevents/2026-December.htm">Federal Reserve calendar</a></p>
+  </div>
+</details>
+<details class="card">
+  <summary>Regional outlook · Asia / Hong Kong</summary>
+  <div class="detail">
+    <p>Hong Kong and mainland cash markets were closed over the weekend. Friday’s 1.17% HSI and 0.97% HSCEI declines argue for staging Hong Kong equity additions this week. USD/HKD stayed inside the peg band and one-month HIBOR held at 3.53%, so keep HKD liquidity for local commitments. The HKMA’s latest Currency Board minutes identify southbound inflows as a support for the HKD over its review period. Keep mainland developer exposure selective until Beijing’s targeted housing support shows up in sales and developer cash flow.</p>
+    <p class="references"><a href="https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261204/">HKMA daily statistics</a> · <a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261204-3/">HKMA Currency Board minutes</a></p>
+  </div>
+</details>
+<details class="card">
+  <summary>Top client question of the day</summary>
+  <div class="detail">
+    <h3>Should we roll the tech autocall before the Fed?</h3>
+    <p>Take the proceeds and wait until after the Fed. Cash markets were closed over the weekend, and Friday’s tech selloff raised equity volatility and highlighted shared downside in tech-heavy worst-of baskets. Keep near-term spending in the liability currency. If the client still wants yield enhancement after the decision, quote a smaller broad-index note with a deeper barrier and compare its downside to the yield on short-dated investment-grade bonds.</p>
+    <p class="references"><a href="https://bloomberg.com/news/articles/2026-12-04/futures-slip-on-openai-revenue-worries-looming-us-jobs-report">Bloomberg market close</a> · <a href="https://www.federalreserve.gov/newsevents/2026-December.htm">Federal Reserve calendar</a></p>
+  </div>
+</details>
 </main>
 <footer>
-  <p>Last updated: Sunday 06 December 2026, 10:28 Hong Kong time.</p>
-  <p>Data gaps today: MOVE index daily change, USD/HKD daily change.</p>
+  <p>Last updated: Monday 07 December 2026, 08:27 Hong Kong time.</p>
+  <p>Data gaps today: none</p>
 </footer>
 </body>
 </html>
