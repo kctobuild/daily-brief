@@ -4,69 +4,85 @@
 <meta name="apple-mobile-web-app-title" content="Market Insight">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>Market Insight · Friday 25 December 2026</title>
+<title>Market Insight · Monday 28 December 2026</title>
 <style>
 :root{--bg:#f5f7fb; --ink:#141a26; --sub:#6b7280; --card:#ffffff;
 --border:#e8ebf1; --shadow:0 1px 2px rgba(20,26,38,.04), 0 4px 14px rgba(20,26,38,.06);
 --blue-bg:#eff6ff; --blue-border:#2563eb; --blue-text:#1e40af;
 --green:#16a34a; --red:#dc2626; --amber:#d97706;--p:14px}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto;max-width:940px;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.switch{display:flex;gap:6px;margin:0 0 14px}.switch a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13px;text-decoration:none;color:var(--sub)}.switch .on{background:var(--ink);color:#fff;border-color:var(--ink)}
-header{padding:10px 4px 14px}h1{font-size:30px;letter-spacing:-1px;margin:2px 0}h2,summary{font-size:17px;font-weight:700;letter-spacing:-.35px}h2{margin:0 0 12px}h3,header b{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue-text)}h3{margin:16px 0 7px}h2+h3{margin-top:0}
-section,details{background:white;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px}section,summary{padding:var(--p)}
-.grid,.chart{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}article,aside{padding:10px;border-radius:11px;border:1px solid var(--border);font-size:13px}small,footer{display:block;color:var(--sub);font-size:11px}header small,footer{margin-top:4px;font-size:12px}strong{display:block;font-size:20px;margin:3px 0;letter-spacing:-.5px}article small:last-child{margin-top:6px}
-.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--sub)}em,mark{display:table;border-radius:7px;padding:3px 7px;margin:5px 0;font:bold 12px system-ui;color:#985304;background:#fff7df}em.good{background:#e6f8ed;color:#13773a}em.warn{background:#feeaea;color:var(--red)}
-.chart{gap:12px;grid-template-columns:1fr}aside,mark{background:var(--blue-bg);color:var(--blue-text)}aside{display:flex;align-items:center;justify-content:space-between}svg{display:block;width:100%}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:6px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--blue-border)}details[open] summary:after{content:'−'}p{margin:0;padding:0 var(--p) var(--p);line-height:1.55}mark{margin:10px 0 0;padding:7px 10px}footer{padding:2px 4px}
-@media(min-width:620px){:root{--p:16px}.grid{grid-template-columns:repeat(4,1fr)}.chart{grid-template-columns:3fr 1fr}aside{flex-direction:column;justify-content:center}}
+body{margin:auto;max-width:850px;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--bg);color:var(--ink);font:14px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.switch{display:flex;gap:6px;margin:0 0 14px}
+.switch a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13px;text-decoration:none;color:var(--sub)}
+.switch .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{padding:10px 4px 14px}
+header b,h3{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--blue-text)}
+h1{margin:2px 0;font-size:30px;letter-spacing:-1px}
+small,footer{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+section,details{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);background:var(--card);margin-bottom:12px}
+section,summary{padding:var(--p)}
+h2,summary{font-size:17px;font-weight:700;letter-spacing:-.3px}
+h2{margin:0 0 12px}h3{margin:16px 0 7px}h2+h3{margin-top:0}
+.grid,.chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+article,aside{border:1px solid var(--border);border-radius:11px;padding:10px;font-size:13px}
+article b,strong{display:block}strong{font-size:19px;letter-spacing:-.4px;margin:3px 0}
+article small{font-size:11px}
+em{display:table;font:bold 12px system-ui;padding:3px 7px;margin:5px 0;background:color-mix(in srgb,currentColor 9%,white);border-radius:7px}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--amber)}
+.chart{gap:12px;grid-template-columns:1fr;align-items:center;font-size:12px}
+svg{display:block;width:100%}aside,mark{background:var(--blue-bg);color:var(--blue-text)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--blue-border)}details[open] summary:after{content:'−'}
+p{padding:0 var(--p) var(--p);margin:0;line-height:1.55}
+mark{display:block;padding:8px 10px;border-left:3px solid var(--blue-border);margin-top:10px;font-weight:700}
+footer{padding:0 4px}
+@media(min-width:420px){.chart{grid-template-columns:3fr 1fr}}
+@media(min-width:620px){:root{--p:16px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body>
 <nav class="switch"><a href="index.html">Daily Brief</a><a href="market-insight.html" class="on">Market Insight</a></nav>
-<header><b>Market Insight</b><h1>Market Overview</h1>Friday 25 December 2026
-<small>US &amp; Europe: Thu 24 Dec close · Asia: Thu 24 Dec close<br>US Treasuries: Tue 22 Dec · Credit: Wed 23 Dec</small></header>
+<header><b>Market Insight</b><h1>Market Overview</h1>Monday 28 December 2026
+<small>US, Europe &amp; HK: Thu 24 Dec close · Mainland China &amp; Japan: Fri 25 Dec close<br>US yields: Tue 22 Dec · Credit: Wed 23 Dec</small></header>
 <section><h2>Today’s house view</h2><div class="grid">
-<article><b>Equities</b><em>Neutral</em>Keep core exposure after the Christmas Eve rally. Wait for full sessions before adding.</article>
-<article><b>Rates/Credit</b><em class="good">Attractive</em>Prefer short Treasuries. Extending eight years adds just 17bp of yield.</article>
-<article><b>FX</b><em>Neutral</em>Use dollar weakness to cover scheduled USD payments in CNH portfolios.</article>
-<article><b>Alternatives</b><em class="warn">Cautious</em>With VIX below 15, demand better premiums before selling additional downside.</article>
+<article><b>Equities</b><em class="flat">Neutral</em>Hold core exposure. Friday’s mainland losses temper Thursday’s Hong Kong rally.</article>
+<article><b>Rates/Credit</b><em class="up">Attractive</em>Prefer short USD investment grade. Eight extra years buy just 17bp in Treasuries.</article>
+<article><b>FX</b><em class="flat">Neutral</em>Keep HKD liabilities matched as USD/HKD edges toward the weak side.</article>
+<article><b>Alternatives</b><em class="down">Cautious</em>Trim short-volatility exposure as VIX drops below 15 and MOVE retreats.</article>
 </div></section>
-<section><h2>Levels at last close</h2><h3>Equity</h3><div class="grid"><article><b>S&P 500</b><small>Thu 24 Dec</small><strong>7,430.93</strong><b class="up">↑ +0.71%</b><small>Yahoo Finance</small></article>
-<article><b>Nasdaq 100</b><small>Thu 24 Dec</small><strong>28,003.51</strong><b class="up">↑ +0.50%</b><small>Yahoo Finance</small></article>
-<article><b>Hang Seng</b><small>Thu 24 Dec</small><strong>22,697.41</strong><b class="up">↑ +0.46%</b><small>HKEX</small></article>
-<article><b>HSCEI</b><small>Thu 24 Dec</small><strong>7,748.94</strong><b class="up">↑ +0.55%</b><small>HKEX</small></article>
-<article><b>CSI 300</b><small>Thu 24 Dec</small><strong>3,929.50</strong><b class="flat">→ 0.00%</b><small>HKEX</small></article>
-<article><b>Euro Stoxx 50</b><small>Thu 24 Dec</small><strong>6,257.19</strong><b class="up">↑ +0.25%</b><small>Yahoo Finance</small></article>
-<article><b>Nikkei 225</b><small>Thu 24 Dec</small><strong>60,615.39</strong><b class="up">↑ +0.70%</b><small>FRED · SPA</small></article>
-</div><h3>Rates</h3><div class="grid"><article><b>US 10Y</b><small>Tue 22 Dec</small><strong>5.02%</strong><b class="flat">→ 0.00%</b><small>FRED</small></article>
-<article><b>US 2Y</b><small>Tue 22 Dec</small><strong>4.85%</strong><b class="down">↓ −0.21%</b><small>FRED</small></article>
-<article><b>2s10s</b><small>Tue 22 Dec</small><strong>17bp</strong><b class="up">↑ +6.25%</b><small>FRED</small></article>
-<article><b>China 10Y</b><small>Thu 24 Dec</small><strong>1.527%</strong><b class="down">↓ −0.78%</b><small>Investing.com</small></article>
-</div><h3>Credit</h3><div class="grid"><article><b>US IG OAS</b><small>Wed 23 Dec</small><strong>96bp</strong><b class="down">↓ −1.03%</b><small>FRED · ICE BofA</small></article>
-<article><b>US HY OAS</b><small>Wed 23 Dec</small><strong>355bp</strong><b class="down">↓ −0.84%</b><small>FRED · ICE BofA</small></article>
-<article><b>Asia credit OAS</b><small>Wed 23 Dec</small><strong>115bp</strong><b class="up">↑ +0.88%</b><small>FRED · ICE BofA</small></article>
-</div><h3>Volatility</h3><div class="grid"><article><b>VIX</b><small>Thu 24 Dec</small><strong>14.82</strong><b class="down">↓ −5.48%</b><small>Yahoo Finance</small></article>
-<article><b>MOVE index</b><small>Thu 24 Dec</small><strong>82.73</strong><b class="down">↓ −2.72%</b><small>Yahoo Finance</small></article>
-</div><h3>FX</h3><div class="grid"><article><b>DXY</b><small>Thu 24 Dec</small><strong>106.064</strong><b class="down">↓ −0.29%</b><small>Yahoo Finance</small></article>
-<article><b>USD/HKD</b><small>Thu 24 Dec</small><strong>7.8361</strong><b class="up">↑ +0.03%</b><small>Yahoo Finance</small></article>
-<article><b>USD/CNH</b><small>Thu 24 Dec</small><strong>6.6811</strong><b class="down">↓ −0.42%</b><small>Investing.com</small></article>
-<article><b>EUR/USD</b><small>Thu 24 Dec</small><strong>1.0675</strong><b class="down">↓ −0.26%</b><small>Yahoo Finance</small></article>
-</div><h3>Commodities</h3><div class="grid"><article><b>Brent · $/bbl</b><small>Thu 24 Dec</small><strong>88.22</strong><b class="down">↓ −2.68%</b><small>Yahoo Finance</small></article>
-<article><b>WTI · $/bbl</b><small>Thu 24 Dec</small><strong>80.93</strong><b class="down">↓ −0.44%</b><small>Yahoo Finance</small></article>
-<article><b>Gold · $/oz</b><small>Thu 24 Dec</small><strong>3,646.70</strong><b class="up">↑ +0.78%</b><small>Yahoo Finance</small></article>
-<article><b>Copper · $/lb</b><small>Thu 24 Dec</small><strong>5.5135</strong><b class="up">↑ +1.89%</b><small>Yahoo Finance</small></article>
+<section><h2>Levels at last close</h2><h3>Equity</h3><div class="grid"><article><b>S&P 500</b>Thu 24 Dec<strong>7,430.93</strong><span class="up">↑ +0.71%</span><small>Associated Press</small></article>
+<article><b>Nasdaq 100</b>Thu 24 Dec<strong>28,003.51</strong><span class="up">↑ +0.50%</span><small>Yahoo Finance</small></article>
+<article><b>Hang Seng</b>Thu 24 Dec<strong>22,697.41</strong><span class="up">↑ +0.46%</span><small>Yahoo Finance</small></article>
+<article><b>HSCEI</b>Thu 24 Dec<strong>7,748.94</strong><span class="up">↑ +0.55%</span><small>Yahoo Finance</small></article>
+<article><b>CSI 300</b>Fri 25 Dec<strong>3,902.84</strong><span class="down">↓ -0.68%</span><small>Investing.com</small></article>
+<article><b>Euro Stoxx 50</b>Thu 24 Dec<strong>6,257.19</strong><span class="up">↑ +0.25%</span><small>Yahoo Finance</small></article>
+<article><b>Nikkei 225</b>Fri 25 Dec<strong>60,245.04</strong><span class="down">↓ -0.61%</span><small>Yahoo Finance</small></article>
+</div><h3>Rates</h3><div class="grid"><article><b>US 10Y</b>Tue 22 Dec<strong>5.02%</strong><span class="flat">→ +0.00%</span><small>FRED</small></article>
+<article><b>US 2Y</b>Tue 22 Dec<strong>4.85%</strong><span class="down">↓ -0.21%</span><small>FRED</small></article>
+<article><b>2s10s</b>Tue 22 Dec<strong>17 bp</strong><span class="up">↑ +6.25%</span><small>FRED · 10Y − 2Y</small></article>
+<article><b>China 10Y</b>Fri 25 Dec<strong>1.5497%</strong><span class="up">↑ +0.85%</span><small>ChinaBond</small></article>
+</div><h3>Credit</h3><div class="grid"><article><b>US IG OAS</b>Wed 23 Dec<strong>96 bp</strong><span class="down">↓ -1.03%</span><small>FRED</small></article>
+<article><b>US HY OAS</b>Wed 23 Dec<strong>355 bp</strong><span class="down">↓ -0.84%</span><small>FRED</small></article>
+<article><b>Asia credit OAS</b>Wed 23 Dec<strong>115 bp</strong><span class="up">↑ +0.88%</span><small>FRED</small></article>
+</div><h3>Volatility</h3><div class="grid"><article><b>VIX</b>Thu 24 Dec<strong>14.82</strong><span class="down">↓ -5.48%</span><small>Yahoo Finance</small></article>
+<article><b>MOVE index</b>Thu 24 Dec<strong>82.73</strong><span class="down">↓ -2.73%</span><small>Yahoo Finance</small></article>
+</div><h3>FX</h3><div class="grid"><article><b>DXY</b>Thu 24 Dec<strong>106.06</strong><span class="down">↓ -0.29%</span><small>Yahoo Finance</small></article>
+<article><b>USD/HKD</b>Thu 24 Dec<strong>7.8361</strong><span class="up">↑ +0.03%</span><small>Yahoo Finance</small></article>
+<article><b>USD/CNH</b>Fri 25 Dec<strong>6.6846</strong><span class="up">↑ +0.06%</span><small>Tonghuashun</small></article>
+<article><b>EUR/USD</b>Thu 24 Dec<strong>1.06746</strong><span class="down">↓ -0.26%</span><small>Yahoo Finance</small></article>
+</div><h3>Commodities · USD futures</h3><div class="grid"><article><b>Brent / bbl</b>Thu 24 Dec<strong>90.80</strong><span class="up">↑ +0.17%</span><small>Yahoo Finance</small></article>
+<article><b>WTI / bbl</b>Thu 24 Dec<strong>80.93</strong><span class="down">↓ -0.44%</span><small>Yahoo Finance</small></article>
+<article><b>Gold / oz</b>Thu 24 Dec<strong>3,646.70</strong><span class="up">↑ +0.78%</span><small>Yahoo Finance</small></article>
+<article><b>Copper / lb</b>Thu 24 Dec<strong>5.4550</strong><span class="up">↑ +0.81%</span><small>Yahoo Finance</small></article>
 </div></section>
 <section><h2>Yield curve &amp; volatility</h2><div class="chart"><div>
-<b style="color:#2563eb">━ US 2Y 4.85%</b>　<b>━ US 10Y 5.02%</b>
-<svg viewBox="0 0 340 120" role="img" aria-label="US Treasury yields from 23 November to 22 December 2026, FRED">
-<path stroke="#e8ebf1" d="M44 12H334M44 57H334M44 102H334"/>
-<g fill="#6b7280" font-size="10"><text y="15">5.08%</text><text y="103">4.63%</text><text x="44" y="117">23 Nov</text><text x="334" y="117" text-anchor="end">22 Dec</text></g>
-<polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" points="44,102 54,100 64,106 84,90 114,80 124,60 134,56 144,56 154,70 184,70 194,62 204,72 214,72 224,80 254,84 264,94 274,86 284,66 294,66 324,56 334,58"/>
-<polyline fill="none" stroke="#141a26" stroke-width="2.4" stroke-linejoin="round" points="44,44 54,46 64,58 84,40 114,30 124,16 134,14 144,12 154,26 184,26 194,26 204,44 214,42 224,52 254,56 264,60 274,48 284,30 294,32 324,24 334,24"/>
-</svg><small>FRED · 2s10s +17bp · Steepened 1bp on 22 Dec</small></div>
-<aside><b>VIX</b><strong>14.82</strong><b>Low</b><small>Thu 24 Dec</small></aside></div></section>
+<b style="color:#2563eb">━ 2Y 4.85%</b>　<b>━ 10Y 5.02%</b>　2s10s +17bp
+<svg viewBox="0 0 340 140" role="img" aria-label="US Treasury yields over 30 days through 22 December" fill="#6b7280">
+<path stroke="#e8ebf1" d="M42 12H336M42 59H336M42 106H336"/>
+<text y="16">5.08%</text><text y="110">4.61%</text><text x="42" y="128">23 Nov</text><text x="336" y="128" text-anchor="end">22 Dec</text><polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="44,102 54,102 64,106 84,90 114,80 124,60 134,56 144,56 154,70 184,70 194,62 204,72 214,72 224,80 254,84 264,94 274,86 284,66 294,66 324,56 334,58"/><polyline fill="none" stroke="#141a26" stroke-width="2.5" points="44,44 54,46 64,58 84,40 114,42 124,16 134,14 144,12 154,26 184,26 194,26 204,44 214,42 224,52 254,56 264,60 274,48 284,30 294,32 324,24 334,24"/></svg><small>FRED · US Treasury yields</small></div>
+<aside>VIX · Thu 24 Dec<strong>14.82 · Low</strong>Below 15</aside></div></section>
 <details open><summary>Structured product read-through</summary>
-<p>With US and Hong Kong cash equities closed for Christmas, request fresh quotes on Monday. Thursday’s fall in VIX suggests less premium for selling index downside, while the latest Treasury curve offers little yield pickup for extending tenor. Compare a short USD participation note with a same-tenor autocall and include the hedge cost for CNH-funded accounts.<mark>Mixed — selective issuance</mark></p></details>
+<p>Thursday’s fall in VIX and MOVE gives us less reason to sell optionality into year-end. With the last published 2Y yield at 4.85%, compare fresh autocall quotes with short Treasuries in the client’s funding currency. For HKD portfolios, deduct the FX hedge before accepting a USD coupon.<mark>Mixed — selective issuance</mark></p></details>
 <details><summary>Regional outlook — Asia / Hong Kong</summary>
-<p>Hong Kong cash equities are closed for Christmas after the Hang Seng gained 0.46% and HSCEI rose 0.55% in Thursday’s half-session. The US–China trade truce extension gives exporters more visibility into July. Watch Monday’s southbound flows for confirmation before adding China exposure. For families with leveraged property holdings, the HKD peg still leaves local funding costs exposed to liquidity swings. One-month HIBOR exceeded 4.2% this week. Reserve HKD for mortgage resets before redeploying cash.</p></details>
+<p>Hong Kong closed for Christmas on Friday after Thursday’s 0.46% HSI gain and 0.55% HSCEI advance. The CSI 300 lost 0.68% while Hong Kong was shut. Watch southbound buying at the reopen before adding mainland beta. With USD/HKD at 7.8361 on the weak side of the peg, check the one-month HIBOR reset against leveraged property cash flows. Keep developer exposure light until China’s housing policy translates into stronger presales and cash collections.</p></details>
 <details><summary>Top client question of the day</summary>
-<p><b>Our USD autocall redeemed. Should we roll it on Monday?</b><br><br>Keep the proceeds in short Treasuries for now. With VIX back below 15, matching the previous coupon may require a higher knock-in barrier or a more volatile basket. Ask the issuer to hold the original basket, tenor and barrier constant. Compare the new coupon with Treasury carry after fees. If the premium looks thin, retain the cash allocation and buy index exposure separately.</p></details>
-<footer>Last updated: Friday 25 December 2026, 08:17 Hong Kong time.<br>Data gaps today: none</footer>
-</body></html>
+<p><strong>Should we lock in 5% for ten years with the proceeds of a called note?</strong>
+Keep most of the proceeds in a short Treasury ladder. On the latest published curve, extending from two years to ten adds only 17bp of annual yield. A modest rise in long yields could erase that advantage well before the next coupon. Reserve ten-year purchases for known dollar liabilities and stagger the remaining maturities to fund future note subscriptions.</p></details>
+<footer>Last updated: Monday 28 December 2026, 08:17 Hong Kong time.<br>Data gaps today: none.</footer></body></html>
