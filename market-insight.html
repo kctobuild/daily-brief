@@ -1,102 +1,34 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Market Insight">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>Market Insight · Tuesday 29 December 2026</title>
+<title>Market Insight · Thursday 31 December 2026</title>
 <style>
 :root{--bg:#f5f7fb; --ink:#141a26; --sub:#6b7280; --card:#ffffff;
 --border:#e8ebf1; --shadow:0 1px 2px rgba(20,26,38,.04), 0 4px 14px rgba(20,26,38,.06);
 --blue-bg:#eff6ff; --blue-border:#2563eb; --blue-text:#1e40af;
 --green:#16a34a; --red:#dc2626; --amber:#d97706;--pad:14px}
-*{box-sizing:border-box}
-body{max-width:900px;margin:auto;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.switch{display:flex;gap:6px;margin:0 0 14px}
-.switch a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13px;text-decoration:none;color:var(--sub)}
-.switch .on{background:var(--ink);color:#fff;border-color:var(--ink)}
-header{padding:10px 4px 14px}
-header strong,h3{color:var(--blue-text);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
-h1{margin:3px 0;font-size:30px;letter-spacing:-.04em}
-small,footer{display:block;color:var(--sub);font-size:12px;margin-top:3px}
-section,details{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px}
-section,summary{padding:var(--pad)}
-h2,summary{font-size:18px;letter-spacing:-.025em;font-weight:700}
-h2{margin:0 0 12px}
-h3{margin:16px 0 7px}
+body{margin:auto;max-width:880px;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));font-variant-numeric:tabular-nums}
+.switch{display:flex;gap:6px;margin:0 0 14px}.switch a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13px;text-decoration:none;color:var(--sub)}.switch .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{padding:10px 4px 14px}h1{font-size:30px;letter-spacing:-1px;margin:2px 0}header b,h3{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-text)}
+small,footer{display:block;color:var(--sub);font-size:12px;margin-top:6px}
+section,details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px}section,summary{padding:var(--pad)}h2,summary{font-size:17px;font-weight:700;letter-spacing:-.3px}h2{margin:0 0 12px}h3{margin:16px 0 7px}h2+h3{margin-top:0}
 .grid,.chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-article,aside{padding:10px;border:1px solid var(--border);border-radius:12px;font-size:13px}
-article b,aside b{display:block;font-size:19px;margin:4px 0 1px;letter-spacing:-.025em}
-span{font-weight:650;color:var(--sub)}
-.source{margin-top:6px;font-size:11px}
-.up{color:var(--green)}.down{color:var(--red)}
-em{display:table;font-size:11px;font-style:normal;font-weight:700;padding:3px 8px;border-radius:20px;color:#92400e;background:#fff5dd;margin:5px 0}
-.red{color:#b91c1c;background:#fef2f2}.green{color:#166534;background:#ecfdf5}
-.chart{gap:12px;grid-template-columns:1fr}
-svg{width:100%;display:block;font:11px system-ui;fill:var(--sub)}
-aside,mark{background:var(--blue-bg);color:var(--blue-text)}
-aside b{display:inline;margin-right:8px}
-summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-size:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';color:var(--blue-border)}
-[open] summary:after{content:'−'}
-p{margin:0;padding:0 var(--pad) var(--pad);line-height:1.55}
-mark{display:block;padding:8px 10px;border-left:3px solid var(--blue-border);margin-top:12px;font-weight:700}
-footer{padding:4px;line-height:1.6}
-@media(min-width:620px){:root{--pad:16px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chart{grid-template-columns:2fr 1fr}aside b{display:block;font-size:30px}}
-</style></head>
-<body>
-<nav class="switch">
-<a href="index.html">Daily Brief</a>
-<a href="market-insight.html" class="on">Market Insight</a>
-</nav>
-<header><strong>Market Insight</strong><h1>Market Overview</h1>Tuesday 29 December 2026
-<small>US &amp; Europe: Mon 28 Dec close · Asia: Mon 28 Dec close<br>US yields &amp; credit: Thu 24 Dec</small></header>
-<section><h2>Today’s house view</h2><div class="grid">
-<article><strong>Equities</strong><em class="red">Cautious</em>Chip restrictions weigh on Hong Kong tech. Keep China exposure diversified.</article>
-<article><strong>Rates/Credit</strong><em class="green">Attractive</em>Just 19bp separates two and ten years. Favour short USD investment grade.</article>
-<article><strong>FX</strong><em>Neutral</em>CNH held steady despite dollar gains. Maintain existing hedges.</article>
-<article><strong>Alternatives</strong><em>Neutral</em>Gold eased as equity volatility rose. Retain strategic holdings.</article>
-</div></section>
-<section><h2>Levels at last close</h2><h3>Equity</h3><div class="grid"><article><strong>S&P 500</strong><small>Mon 28 Dec</small><b>7,418.97</b><span class="down">↓ −0.16%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>Nasdaq 100</strong><small>Mon 28 Dec</small><b>27,924.63</b><span class="down">↓ −0.28%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>Hang Seng</strong><small>Mon 28 Dec</small><b>22,383.55</b><span class="down">↓ −1.38%</span><small class="source">SCMP</small></article>
-<article><strong>HSCEI</strong><small>Mon 28 Dec</small><b>7,609.85</b><span class="down">↓ −1.79%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>CSI 300</strong><small>Mon 28 Dec</small><b>3,899.96</b><span class="down">↓ −0.07%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>Euro Stoxx 50</strong><small>Mon 28 Dec</small><b>6,289.25</b><span class="up">↑ +0.51%</span><small class="source">Investing.com</small></article>
-<article><strong>Nikkei 225</strong><small>Mon 28 Dec</small><b>59,947.27</b><span class="down">↓ −0.49%</span><small class="source">FRED</small></article></div>
-<h3>Rates</h3><div class="grid"><article><strong>US 10Y</strong><small>Thu 24 Dec</small><b>5.04%</b><span class="up">↑ +0.20%</span><small class="source">FRED</small></article>
-<article><strong>US 2Y</strong><small>Thu 24 Dec</small><b>4.85%</b><span class="down">↓ −0.21%</span><small class="source">FRED</small></article>
-<article><strong>2s10s</strong><small>Thu 24 Dec</small><b>19bp</b><span class="up">↑ +11.76%</span><small class="source">FRED · calculated</small></article>
-<article><strong>China 10Y</strong><small>Mon 28 Dec</small><b>1.545%</b><span class="up">↑ +0.13%</span><small class="source">Investing.com</small></article></div>
-<h3>Credit</h3><div class="grid"><article><strong>US IG OAS</strong><small>Thu 24 Dec</small><b>96bp</b><span class="">→ 0.00%</span><small class="source">FRED</small></article>
-<article><strong>US HY OAS</strong><small>Thu 24 Dec</small><b>353bp</b><span class="down">↓ −0.56%</span><small class="source">FRED</small></article>
-<article><strong>Asia EM corporate OAS</strong><small>Thu 24 Dec</small><b>114bp</b><span class="down">↓ −0.87%</span><small class="source">FRED</small></article></div>
-<h3>Volatility</h3><div class="grid"><article><strong>VIX</strong><small>Mon 28 Dec</small><b>15.43</b><span class="up">↑ +4.12%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>MOVE index</strong><small>Mon 28 Dec</small><b>88.69</b><span class="up">↑ +7.20%</span><small class="source">Yahoo Finance</small></article></div>
-<h3>FX</h3><div class="grid"><article><strong>DXY</strong><small>Mon 28 Dec</small><b>106.42</b><span class="up">↑ +0.34%</span><small class="source">Yahoo Finance</small></article>
-<article><strong>USD/HKD</strong><small>Mon 28 Dec</small><b>7.8379</b><span class="">→ 0.00%</span><small class="source">Investing.com</small></article>
-<article><strong>USD/CNH</strong><small>Mon 28 Dec</small><b>6.6818</b><span class="down">↓ −0.01%</span><small class="source">Investing.com</small></article>
-<article><strong>EUR/USD</strong><small>Mon 28 Dec</small><b>1.0670</b><span class="down">↓ −0.26%</span><small class="source">Investing.com</small></article></div>
-<h3>Commodities</h3><div class="grid"><article><strong>Brent · bbl</strong><small>Mon 28 Dec</small><b>$88.00</b><span class="up">↑ +0.63%</span><small class="source">Investing.com</small></article>
-<article><strong>WTI · bbl</strong><small>Mon 28 Dec</small><b>$80.11</b><span class="down">↓ −0.22%</span><small class="source">Investing.com</small></article>
-<article><strong>Gold · oz</strong><small>Mon 28 Dec</small><b>$3,616.40</b><span class="down">↓ −0.55%</span><small class="source">Investing.com</small></article>
-<article><strong>Copper · lb</strong><small>Mon 28 Dec</small><b>$5.4780</b><span class="down">↓ −0.93%</span><small class="source">Investing.com</small></article></div></section>
-<section><h2>Yield curve &amp; volatility</h2><div class="chart"><div>
-<strong style="color:var(--amber)">━ 2Y 4.85%</strong>　<strong style="color:var(--blue-border)">━ 10Y 5.04%</strong>
-<svg viewBox="0 0 312 135" role="img" aria-label="US Treasury yields from 25 November to 24 December 2026. Two-year yields rose from 4.61 to 4.85 percent and ten-year yields from 4.85 to 5.04 percent.">
-<path stroke="#e8ebf1" d="M44 16H305M44 63H305M44 110H305"/>
-<text x="0" y="20">5.08%</text><text x="0" y="114">4.61%</text>
-<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="44,110 62,94 89,84 98,64 107,60 116,60 125,74 152,74 161,66 170,76 179,76 188,84 215,88 224,98 233,90 242,70 251,70 278,60 287,62 296,60 305,62"/><polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="44,62 62,44 89,46 98,20 107,18 116,16 125,30 152,30 161,30 170,48 179,46 188,56 215,60 224,64 233,52 242,34 251,36 278,28 287,28 296,26 305,24"/><text x="44" y="130">25 Nov</text><text x="305" y="130" text-anchor="end">24 Dec</text></svg>
-<small>FRED · 2s10s 19bp · steepened 2bp</small></div>
-<aside>VIX · Mon 28 Dec<br><b>15.43</b> Normal<small>Back above 15 from 14.82 at the previous close.</small></aside></div></section>
-<details open><summary>Structured product read-through</summary>
-<p>VIX moved back into the normal range, giving sellers of index puts some room to negotiate lower strikes if dealer quotes reflect the rise. With only 19bp of Treasury pickup to ten years on the latest curve, keep USD autocalls short and compare coupons at the same barrier. Leave CNH conversion out unless the client needs renminbi.<mark>Mixed — selective issuance</mark></p></details>
-<details><summary>Regional outlook — Asia / Hong Kong</summary>
-<p>The Hang Seng fell 1.38% and HSCEI lost 1.79%, while the CSI 300 slipped just 0.07%. SCMP reported that proposed US chip curbs weighed on technology shares as the mainland rebound driven by state buying faded. Keep Hong Kong tech exposure below benchmark until southbound buying shows sustained support. With USD/HKD at 7.8379, near the weak side of the peg, check one-month HIBOR against rental yields before adding leveraged property exposure.</p></details>
-<details><summary>Top client question of the day</summary>
-<p><strong>Should I roll my maturing Hong Kong tech autocall after Monday’s sell-off?</strong><br>Take the cash and reprice a smaller position on a broad index. The chip legislation leaves several large tech names exposed to the same policy decision. A worst-of basket can magnify that concentration even with several issuers in the underlying mix. Ask for a lower strike at the existing tenor and park the balance in short-dated USD investment grade if the mandate is dollar-based.</p></details>
-<footer>Last updated: Tuesday 29 December 2026, 08:26 Hong Kong time.<br>Data gaps today: HIBOR and southbound flows.</footer>
-</body></html>
+article{padding:10px;border:1px solid var(--border);border-radius:11px;font-size:12px}strong{display:block;font-size:19px;margin:3px 0}article small{font-size:11px}.view article{font-size:13px}.tag{display:table;padding:3px 8px;border-radius:8px;font-size:12px;margin:6px 0;background:var(--blue-bg);color:var(--blue-text);font-weight:700}
+.chart{gap:12px;grid-template-columns:1fr}svg{width:100%;display:block;font:11px system-ui;fill:var(--sub)}aside{background:var(--blue-bg);border-radius:10px;padding:10px;color:var(--blue-text)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--blue-border)}details[open] summary:after{content:'−'}details div{padding:0 var(--pad) var(--pad);line-height:1.55}details .tag{margin:12px 0 0;padding:7px 10px}footer{line-height:1.7}
+@media(min-width:620px){:root{--pad:16px}.grid{grid-template-columns:repeat(4,1fr)}.chart{grid-template-columns:3fr 1fr}aside{align-self:center}}
+</style></head><body>
+<nav class="switch"><a href="index.html">Daily Brief</a><a href="market-insight.html" class="on">Market Insight</a></nav>
+<header><b>Market Insight</b><h1>Market Overview</h1>Thursday 31 December 2026<small>US &amp; Europe: Wed 30 Dec close · Asia: Wed 30 Dec close<br>US yields &amp; credit: Tue 29 Dec</small></header>
+<section><h2>Today’s house view</h2><div class="grid view"><article><b>Equities</b><span class="tag" style="color:var(--amber);background:#fff7ed">Neutral</span>Hong Kong rallied as US equities slipped. Keep regional weights steady.</article><article><b>Rates/Credit</b><span class="tag" style="color:var(--green);background:#f0fdf4">Attractive</span>A flat two-year yield and unchanged IG spreads favour short-dated carry.</article><article><b>FX</b><span class="tag" style="color:var(--amber);background:#fff7ed">Neutral</span>CNH gained even as DXY rose. Match hedges to liabilities.</article><article><b>Alternatives</b><span class="tag" style="color:var(--red);background:#fef2f2">Cautious</span>Oil fell sharply while copper gained. Avoid broad commodity leverage.</article></div></section>
+<section><h2>Levels at last close</h2><h3>Equity</h3><div class="grid"><article>S&P 500<strong>7,331.44</strong><b style="color:var(--red)">↓ -0.84%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>Nasdaq 100<strong>27,555.18</strong><b style="color:var(--red)">↓ -0.72%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>Hang Seng<strong>22,723.81</strong><b style="color:var(--green)">↑ +1.01%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>HSCEI<strong>7,732.12</strong><b style="color:var(--green)">↑ +1.12%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>CSI 300<strong>3,950.52</strong><b style="color:var(--green)">↑ +0.98%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>Euro Stoxx 50<strong>6,311.32</strong><b style="color:var(--green)">↑ +0.23%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>Nikkei 225<strong>61,060.46</strong><b style="color:var(--green)">↑ +0.50%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article></div><h3>Rates</h3><div class="grid"><article>US 10Y<strong>5.07%</strong><b style="color:var(--green)">↑ +0.60%</b> · +3 bp<small>Tue 29 Dec</small><small>FRED</small></article><article>US 2Y<strong>4.85%</strong><b style="color:var(--sub)">→ 0.00%</b> · 0 bp<small>Tue 29 Dec</small><small>FRED</small></article><article>2s10s<strong>22 bp</strong><b style="color:var(--green)">↑ +15.79%</b> · +3 bp<small>Tue 29 Dec</small><small>FRED</small></article><article>China 10Y<strong>1.530%</strong><b style="color:var(--red)">↓ -0.84%</b> · -1.3 bp<small>Wed 30 Dec</small><small>Investing.com</small></article></div><h3>Credit · OAS</h3><div class="grid"><article>US IG<strong>96 bp</strong><b style="color:var(--sub)">→ 0.00%</b> · 0 bp<small>Tue 29 Dec</small><small>FRED</small></article><article>US HY<strong>351 bp</strong><b style="color:var(--red)">↓ -0.28%</b> · -1 bp<small>Tue 29 Dec</small><small>FRED</small></article><article>Asia EM corporate<strong>115 bp</strong><b style="color:var(--sub)">→ 0.00%</b> · 0 bp<small>Tue 29 Dec</small><small>FRED</small></article></div><h3>Volatility</h3><div class="grid"><article>VIX<strong>16.82</strong><b style="color:var(--green)">↑ +8.17%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>MOVE index<strong>88.64</strong><b style="color:var(--red)">↓ -0.56%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article></div><h3>FX</h3><div class="grid"><article>DXY<strong>106.981</strong><b style="color:var(--green)">↑ +0.16%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>USD/HKD<strong>7.83882</strong><b style="color:var(--green)">↑ +0.01%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article><article>USD/CNH<strong>6.6617</strong><b style="color:var(--red)">↓ -0.15%</b><small>Wed 30 Dec</small><small>Investing.com</small></article><article>EUR/USD<strong>1.06293</strong><b style="color:var(--red)">↓ -0.44%</b><small>Wed 30 Dec</small><small>Yahoo Finance</small></article></div><h3>Commodities · USD</h3><div class="grid"><article>Brent / bbl<strong>87.03</strong><b style="color:var(--red)">↓ -2.62%</b><small>Wed 30 Dec</small><small>GV Wire</small></article><article>WTI / bbl<strong>76.36</strong><b style="color:var(--red)">↓ -3.26%</b><small>Wed 30 Dec</small><small>GV Wire</small></article><article>Gold spot / oz<strong>3,530.39</strong><b style="color:var(--red)">↓ -0.32%</b><small>Wed 30 Dec</small><small>Investing.com</small></article><article>Copper / lb<strong>5.5073</strong><b style="color:var(--green)">↑ +1.32%</b><small>Wed 30 Dec</small><small>Investing.com</small></article></div></section>
+<section><h2>Yield curve &amp; volatility</h2><div class="chart"><div><b style="color:#2563eb">━ 2Y 4.85%</b>　<b style="color:#91470a">━ 10Y 5.07%</b>　2s10s +22 bp
+<svg viewBox="0 0 310 136" role="img" aria-label="US Treasury yields, 30 November to 29 December. The curve steepened three basis points on the last observation."><path stroke="#e8ebf1" d="M40 14H301M40 63H301M40 112H301"/><text y="17">5.08%</text><text y="115">4.67%</text><text x="40" y="132">30 Nov</text><text x="301" y="132" text-anchor="end">29 Dec</text>
+<polyline stroke="#2563eb" stroke-width="2.3" fill="none" points="40,95.2 49,71.2 58,66.4 67,66.4 76,83.2 103,83.2 112,73.6 121,85.6 130,85.6 139,95.2 166,100 175,112 184,102.4 193,78.4 202,78.4 229,66.4 238,68.80000000000001 247,66.4 256,68.80000000000001 292,68.80000000000001 301,68.80000000000001"/><polyline stroke="#91470a" stroke-width="2.3" fill="none" points="40,49.6 49,18.400000000000006 58,16 67,13.600000000000009 76,30.400000000000006 103,30.400000000000006 112,30.400000000000006 121,52 130,49.6 139,61.6 166,66.4 175,71.2 184,56.800000000000004 193,35.2 202,37.60000000000001 229,28 238,28 247,25.60000000000001 256,23.200000000000003 292,23.200000000000003 301,16"/></svg><small>FRED · DGS2 and DGS10 · 30 calendar days</small></div><aside><b>VIX 16.82 · Normal</b><small>Wed 30 Dec · Yahoo Finance</small></aside></div></section>
+<details open><summary>Structured product read-through</summary><div>VIX rose to 16.82 but remains in its normal range. Ask dealers to price a lower knock-in barrier against a fixed coupon where index skew has richened. With the US two-year yield unchanged and CNH firmer, keep USD funding and avoid adding a currency trigger for marginal pickup.<span class="tag">Mixed — selective issuance</span></div></details>
+<details><summary>Regional outlook — Asia / Hong Kong</summary><div>The Hang Seng gained 1.01% and HSCEI rose 1.12%, with mainland shares also firmer. USD/HKD edged up to 7.83882, near the weak side of the HKMA’s 7.75–7.85 band. For leveraged property holders, check the next HIBOR reset before committing January liquidity. Keep China exposure in liquid large caps. Before adding developers, look for sustained southbound buying beyond year-end and evidence that mainland housing policy is translating into stronger contracted sales.</div></details>
+<details><summary>Top client question of the day</summary><div><h2>Does a 5% Treasury yield justify locking in ten years?</h2>Keep the core allocation in two-year Treasuries. Extending to ten years adds just 22 basis points of annual yield, and the latest steepening came entirely from the long end. For families with a known dollar payment in ten years, match that liability now. For discretionary capital, spread maturities across the next two years and preserve liquidity for reinvestment.</div></details>
+<footer>Last updated: Thursday 31 December 2026, 08:22 Hong Kong time.<br>Data gaps today: HIBOR fixing and southbound net flows.</footer></body></html>
